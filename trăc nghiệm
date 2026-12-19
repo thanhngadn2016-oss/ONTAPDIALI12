@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Địa Lí 12</title>
+  <style>
+    :root {
+      --bg: #eef7f2;
+      --card: #ffffff;
+      --primary: #0f9d58;
+      --primary-dark: #0b7a43;
+      --text: #163026;
+      --muted: #587065;
+      --border: #d9e7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 12px 16px;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--primary-dark); margin-bottom: 10px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+    .hero { text-align: center; padding: 14px 0 22px; }
+    .hero h1 { margin: 0 0 6px; color: var(--primary-dark); font-size: 28px; }
+    .hero p { margin: 0; color: var(--muted); }
+    .section-title { font-size: 14px; font-weight: 800; letter-spacing: .04em; color: var(--muted); margin: 18px 0 10px; text-transform: uppercase; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 157, 88, .05);
+    }
+    .badge { display: inline-block; background: #e3f5ec; color: var(--primary-dark); font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1px solid var(--border); }
+    .q-block { border-top: 1px dashed var(--border); padding-top: 14px; margin-top: 14px; }
+    .opt { display: block; margin: 6px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+    .tf-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; }
+    input[type="text"] { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ÔN TẬP ĐỊA LÍ 12</div>
+    <nav id="nav">
+      <button data-tab="home" class="active">Trang chủ</button>
+      <button data-tab="theory">Lí thuyết</button>
+      <button data-tab="quiz">Bài tập</button>
+      <button data-tab="results">Kết quả của em</button>
+      <button data-tab="stats">Thống kê GV</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-home">
+      <div class="hero">
+        <h1>ÔN TẬP ĐỊA LÍ 12</h1>
+        <p>Ôn theo bài • Trắc nghiệm • Đúng/Sai • Trả lời ngắn</p>
+      </div>
+      <div class="section-title">Phần 1. Địa lí tự nhiên</div>
+      <div class="card">
+        <span class="badge">Bài 1</span>
+        <h3 style="margin:0 0 6px;">Vị trí địa lí và phạm vi lãnh thổ</h3>
+        <p style="margin:0;color:var(--muted);">Ngân hàng mẫu: 1 trắc nghiệm • 1 đúng/sai • 1 trả lời ngắn.</p>
+        <div class="actions">
+          <button class="btn btn-outline" onclick="openTab('theory')">Lí thuyết</button>
+          <button class="btn btn-primary" onclick="openTab('quiz')">Luyện tập</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-theory" class="hidden">
+      <div class="card">
+        <span class="badge">Tóm tắt lí thuyết</span>
+        <h3>Bài 1: Vị trí địa lí và phạm vi lãnh thổ</h3>
+        <ul>
+          <li>Việt Nam nằm ở rìa đông bán đảo Đông Dương, trung tâm khu vực Đông Nam Á.</li>
+          <li>Tọa độ đất liền: 23°23'B – 8°34'B và 102°09'Đ – 109°24'Đ.</li>
+          <li>Vùng biển gồm 5 bộ phận theo Công ước Luật Biển 1982 (nội thủy, lãnh hải, tiếp giáp lãnh hải, vùng đặc quyền kinh tế, thềm lục địa).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="hidden">
+      <div class="card">
+        <h3>Luyện tập — Bài 1</h3>
+        <label>Họ tên học sinh <input id="student-name" type="text" placeholder="Ví dụ: Nguyễn Văn A" /></label>
+        <label style="display:block;margin-top:10px;">Lớp <input id="student-class" type="text" placeholder="Ví dụ: 12A1" /></label>
+
+        <div class="q-block">
+          <strong>Câu 1 (Trắc nghiệm): Điểm cực Bắc phần đất liền nước ta thuộc tỉnh nào (trước sáp nhập/theo sách chuẩn)?</strong>
+          <label class="opt"><input type="radio" name="q1" value="A"> A. Hà Giang</label>
+          <label class="opt"><input type="radio" name="q1" value="B"> B. Cao Bằng</label>
+          <label class="opt"><input type="radio" name="q1" value="C"> C. Lào Cai</label>
+          <label class="opt"><input type="radio" name="q1" value="D"> D. Điện Biên</label>
+        </div>
+
+        <div class="q-block">
+          <strong>Câu 2 (Đúng/Sai): Nhận định về vị trí địa lí Việt Nam:</strong>
+          <div class="tf-row"><span>a) Nằm trong vùng nội chí tuyến bán cầu Bắc.</span>
+            <span><label><input type="radio" name="q2a" value="T"> Đ</label> <label><input type="radio" name="q2a" value="F"> S</label></span>
+          </div>
+          <div class="tf-row"><span>b) Không tiếp giáp với Biển Đông.</span>
+            <span><label><input type="radio" name="q2b" value="T"> Đ</label> <label><input type="radio" name="q2b" value="F"> S</label></span>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <strong>Câu 3 (Trả lời ngắn): Vùng biển nước ta gồm mấy bộ phận?</strong>
+          <input id="q3" type="text" placeholder="Nhập số..." />
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="submitQuiz()">Nộp bài & chấm điểm</button>
+        </div>
+        <div id="quiz-feedback" style="margin-top:12px;font-weight:700;"></div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="hidden">
+      <div class="card">
+        <h3>Kết quả của em</h3>
+        <table>
+          <thead><tr><th>Thời gian</th><th>Họ tên</th><th>Lớp</th><th>Điểm</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-stats" class="hidden">
+      <div class="card">
+        <h3>Thống kê GV (lưu trên trình duyệt này)</h3>
+        <div class="actions" style="margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="exportCSV()">Xuất CSV</button>
+          <button class="btn btn-outline" onclick="clearResults()">Xóa lịch sử</button>
+        </div>
+        <p id="stats-summary" style="color:var(--muted);"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = 'dia12_results_v1';
+    function openTab(tab) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'results' || tab === 'stats') renderResults();
+    }
+    document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+    function getResults() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+    }
+
+    function submitQuiz() {
+      const name = (document.getElementById('student-name').value || 'Ẩn danh').trim();
+      const cls = (document.getElementById('student-class').value || '-').trim();
+      let score = 0;
+
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      if (q1 === 'A') score += 4;
+
+      const q2a = document.querySelector('input[name="q2a"]:checked')?.value;
+      const q2b = document.querySelector('input[name="q2b"]:checked')?.value;
+      let tfCorrect = (q2a === 'T' ? 1 : 0) + (q2b === 'F' ? 1 : 0);
+      score += tfCorrect === 2 ? 3 : tfCorrect === 1 ? 1.5 : 0;
+
+      const q3 = (document.getElementById('q3').value || '').trim();
+      if (q3 === '5') score += 3;
+
+      const record = { time: new Date().toLocaleString('vi-VN'), name, cls, score: Number(score.toFixed(1)) };
+      const list = getResults();
+      list.unshift(record);
+      localStorage.setItem(KEY, JSON.stringify(list));
+
+      document.getElementById('quiz-feedback').textContent = `Bạn được ${record.score}/10 điểm.`;
+      renderResults();
+    }
+
+    function renderResults() {
+      const list = getResults();
+      const tbody = document.getElementById('results-body');
+      tbody.innerHTML = list.length
+        ? list.map(r => `<tr><td>${r.time}</td><td>${r.name}</td><td>${r.cls}</td><td>${r.score}</td></tr>`).join('')
+        : '<tr><td colspan="4">Chưa có bài làm nào.</td></tr>';
+
+      const avg = list.length ? (list.reduce((s, r) => s + r.score, 0) / list.length).toFixed(2) : 0;
+      document.getElementById('stats-summary').textContent = `Tổng số lượt nộp: ${list.length} • Điểm trung bình: ${avg}`;
+    }
+
+    function exportCSV() {
+      const list = getResults();
+      const rows = [['Thoi gian', 'Ho ten', 'Lop', 'Diem'], ...list.map(r => [r.time, r.name, r.cls, r.score])];
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'thong-ke-dia-li-12.csv';
+      a.click();
+    }
+
+    function clearResults() {
+      localStorage.removeItem(KEY);
+      renderResults();
+    }
+
+    renderResults();
+  </script>
+</body>
+</html
